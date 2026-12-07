@@ -36,7 +36,7 @@ names as a file, and settles it in one round. The user starts every round.
    proposed to fix turned into `deferred`, posting the reply the card shows for that (kept for a follow-up); or the user
    edits it. Write `rebutted`, `deferred` or `dropped` into the rows the reply says, before the fix round starts.
 4. **Fix.** Send the rows to fix as a fix round, each with the reviewer's words verbatim; then the implement check, a
-   commit, and the re-review when the round held a blocker or major, as swarm.md says, with the verifier as
+   commit, and the re-review only when the round held a blocker or major (a minors-only round here skips it), as swarm.md says, with the verifier as
    [qa.md](qa.md) says. The coder rebuts a row the card said to fix → ask the user before anything about it is posted.
    A reviewer pushing back a second time on the same rebuttal goes to the user, not the coder.
 5. **Close.** When the sync changed the tree and no coder ran, run the journeys and record their green. Pass

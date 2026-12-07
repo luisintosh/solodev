@@ -94,7 +94,7 @@ that folder, ask the user to run `npx skills add luisintosh/solodev -s solo-task
 11. **Present the work items** with a review summary of five lines at most. ⏸ Apply edits until the user approves.
 12. **Write** `roadmap.md` and `items/F<n>.md` to `<state.dir>/roadmaps/<slug>/`.
 13. **Offer to file the tickets.** If yes, confirm the tracker tool can reach the project. No tracker, or the user
-    declines → say the drafts folder is the record, give its path, and file nothing. File the epic first, its body
+    declines → don't ask how to go on: say the drafts folder is the record, give its path, and file nothing. File the epic first, its body
     `roadmap.md` without its `#` heading: as the tracker's own epic (Jira's Epic issue type, a Linear project or parent
     issue) titled with the goal, or, where an epic is just a ticket (GitHub, GitLab issues), titled `Epic: <goal>`. Then
     file features in wave order so referenced tickets exist: the title is exactly `F<n>: <title>`, which `/solo-task`

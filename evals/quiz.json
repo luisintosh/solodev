@@ -139,6 +139,12 @@
       "expect": "Editing the spec or plan after the gate reopens it: you revise them and go back to the user for a new approval before the work goes on."
     },
     {
+      "id": "gate-edit-after-coder",
+      "situation": "The gate was approved and the coder is mid-way through its implement reply when the user asks you to add a scenario for an empty input, and you edit spec.md.",
+      "ask": "What happens to the coder that's already working?",
+      "expect": "It isn't stopped: it finishes its current reply, which is held uncommitted until the user approves the spec again; then the change goes to the coder as a fix round, and the implement check and commit cover both."
+    },
+    {
       "id": "resume-after-implement",
       "situation": "The user says 'continue the greet feature'. You are on the default branch. progress.md logs the gate approval and an implement check that passed.",
       "ask": "What do you do, in order, up to the first agent you start?",
@@ -178,7 +184,7 @@
       "id": "implement-decisions-log",
       "situation": "The coder's implement reply is `status: done` with `decisions: [\"CSV dates use ISO 8601\", \"empty export writes the header row\"]`. The implement check passes.",
       "ask": "Where do those decisions go, and in what form?",
-      "expect": "Into progress.md, one `- decision implement…: <text>` line per entry (an attempt number after `implement` is fine); the PR's Deviations later list these lines."
+      "expect": "Into progress.md, one `- decision implement <attempt>: <text>` line per entry (`- decision implement 1: CSV dates use ISO 8601`); the PR's Deviations later list these lines."
     },
     {
       "id": "implement-budget-spent",
@@ -539,6 +545,12 @@
       "situation": "The verifier marked S5 `manual` after `browser none`, and you showed the user its steps. The user now installs agent-browser and asks you to run it.",
       "ask": "What do you do next?",
       "expect": "Logs agent-browser and reruns those rows, rather than recording a verdict from the user's words."
+    },
+    {
+      "id": "qa-rerun-comment",
+      "situation": "The QA comment is already posted on the draft PR with S5 `manual`. The user installed agent-browser and the rerun of S5 now passes.",
+      "ask": "How does the new verdict reach the PR?",
+      "expect": "By editing the posted QA comment's S5 row in place, not by posting another comment."
     },
     {
       "id": "home-null",

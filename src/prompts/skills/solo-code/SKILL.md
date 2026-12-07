@@ -47,7 +47,7 @@ change: apply it as written when it fixes the whole issue.
 
 ## Before you reply
 
-Run typecheck and lint here rather than while you build, then test, then each journey's command, recording its green
+Run typecheck and lint here rather than while you build, then test (in a fix round, the tests fix-rounds.md names), then each journey's command, recording its green
 after your last edit, and `solodev check <slug> --for implement`. Fix every failure your change causes, in whatever
 file it shows; only mention one it didn't cause. Each project command's last run goes in `checks:`.
 
