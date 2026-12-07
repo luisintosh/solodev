@@ -46,18 +46,19 @@ coding tool with no subagents use one reviewer. Tell the user the choice in one 
 In a `/solo-task` run the coder answers the findings in fix rounds, each followed by a re-review; run on your own, stop
 at the findings.
 
-- **A round opens** on an open blocker or major, or a QA failure in code. A `Weakened test:` row goes straight to the
-  user instead, who picks a fix round, `rebutted` or `deferred`. A minor, new or old, never starts another fix round on
-  its own.
-- **A round carries** every open blocker, major and failed QA scenario, plus the open minors except those whose text
-  starts `Pre-existing:` or `Tech debt:`. Those, and any minor still open at the end, go to the PR's Follow-ups.
+- **A round opens** on any open row the change introduced, a minor included, or a QA failure in code: what the change
+  introduced is part of done, so it is fixed here and never becomes a follow-up. A minor whose text starts
+  `Pre-existing:` or `Tech debt:` is code outside the change and never opens a round, unless the user picks fix now for it at finish. A `Weakened test:` row goes
+  straight to the user instead, who picks a fix round, `rebutted` or `deferred`.
+- **A round carries** every open row and failed QA scenario except the `Pre-existing:` and `Tech debt:` minors. Those,
+  and any row the budget leaves to the user as `deferred`, are settled with the user at finish.
 - **The re-review** is one reviewer, `lens: single`, whatever the size of the first review, on the fix diff since the
   commit the last review saw. A security row is open: start a second fresh reviewer with `lens: security` in the same
   turn. It gets the rows whose `lens` cell names security and replies with a result per row and any new finding; the
   single reviewer gets the rest, runs the journey commands at HEAD and judges the coder's `checks:` from their output
   instead of rerunning them, except the project's full `test`, which it runs itself when no fix round's `checks:` shows
   one. Write security's results into `review.md` once both have replied.
-- **Budget:** up to three rounds, each with its re-review, while a blocker, major or QA failure is open. A row still
+- **Budget:** up to three rounds, each with its re-review, while a row the rounds carry is open. A row still
   open after two rounds goes to the user, and so does whatever is open after the third re-review: another fix round,
   which can run on a stronger `<model>/<effort>` for the coder, `deferred` or `dropped`, written into `review.md`.
 - **A change after a reopened gate** is reviewed as a first review, on the diff since the last review, its lenses
