@@ -15,7 +15,8 @@ review. Both only read, so one fix round can answer both.
   against `spec.md` and the source it names; one they don't back goes to the user. Beside each re-review, a fresh
   verifier rechecks the `uncovered` scenarios that failed and those the fix diff could change; none of either → no
   verifier. A spec gap goes to the user. Three cycles spent → the user.
-- **PR comment (step 8).** Once the draft PR is open, post the table, its `repro` column included, as one comment.
+- **PR comment (step 8).** Once the draft PR is open, post the table, its `repro` column included, as one comment. A
+  later verdict, a rerun's included, edits that comment's rows in place rather than posting another.
 - **A `manual` verdict (step 8)** goes to the user: they check it and you record `pass` with their words as evidence,
   they waive it and you record `waived`, or they install a browser tool and you log it and rerun those rows.
 
