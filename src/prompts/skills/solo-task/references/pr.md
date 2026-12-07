@@ -55,7 +55,7 @@ Spec approved 2026-10-14 · [agreed decisions](https://github.com/acme/app/issue
 1. Read the plan's `### Setup` and the `## Configuration` section of each README the diff touched. Anything beyond
    `None.` goes under `## Setup required`, placed just before `## Follow-ups`, naming where it came from. Nothing → no
    section.
-2. **Follow-ups.** The candidates: each `deferred` row, each open `Pre-existing:` or `Tech debt:` minor, and each
+2. **Follow-ups.** The candidates: each `deferred` row with no `- ticket` line in `progress.md`, each open `Pre-existing:` or `Tech debt:` minor, and each
    `waived` QA scenario. Show them on one follow-up card, per item what's left, why it isn't done here, and a proposed
    call: **fix now** when a reviewer of this PR would ask for it before merging, **ticket** for work worth doing later,
    **drop** for what isn't. Under each ticket, its draft: a title and a body someone can pick up with only the ticket
@@ -68,7 +68,7 @@ Spec approved 2026-10-14 · [agreed decisions](https://github.com/acme/app/issue
      even with the budget spent; what's still open after it comes back to this card.
    - **ticket**: file each draft as the card showed it, with the tracker on the `- tools:` line, under the epic when the
      run's ticket belongs to one; the row becomes `deferred`, and you log `- ticket <url> · <id>`. No tracker → the
-     draft stays on the finish card, ready to paste.
+     draft stays on the finish card, ready to paste, and you log `- ticket unfiled · <id>`.
    - **drop**: the row becomes `dropped`, and it goes in no ticket or PR line.
 4. Replace `Filled at finish.` under `## Follow-ups` with one plain line per ticket: what's left and its link, or its
    title when it couldn't be filed. Write `None.` when there are none. This is where the merger sees what's left. Link

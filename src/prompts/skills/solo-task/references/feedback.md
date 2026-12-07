@@ -41,8 +41,8 @@ names as a file, and settles it in one round. The user starts every round.
    A reviewer pushing back a second time on the same rebuttal goes to the user, not the coder.
 5. **Close.** When the sync changed the tree and no coder ran, run the journeys and record their green. Pass
    `solodev check <slug> --for pr` (`--for done` once the PR is ready), push, reply in each PR thread taken in, log each
-   reply as `- reply <url>`, and settle this round's new follow-ups on a follow-up card and update `## Follow-ups`, as
-   [pr.md](pr.md)'s finish steps 2 to 4 say. Leave resolving threads to the
+   reply as `- reply <url>`, and settle this round's new follow-ups on a follow-up card, as [pr.md](pr.md)'s finish steps
+   2 and 3 say, adding a line under `## Follow-ups` for each new ticket. Leave resolving threads to the
    reviewer. End on a round card: what was fixed, rebutted, deferred and dropped, the replies posted, what's still open.
 
 ## Replies

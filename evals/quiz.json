@@ -296,7 +296,7 @@
     },
     {
       "id": "rereview-new-minor",
-      "situation": "The re-review marked R1 and R3 fixed and found one new minor, R7, in the fix diff. No blocker or major is open.",
+      "situation": "After fix round 1, the re-review marked R1 and R3 fixed and found one new minor, R7, in the fix diff. No blocker or major is open.",
       "ask": "What happens to R7, and what do you do next?",
       "expect": "R7 stays an open minor row in review.md, and since the change introduced it, it opens the next fix round (round 2 of 3); it doesn't become a follow-up."
     },
@@ -592,7 +592,7 @@
       "id": "finish-follow-up-ticket",
       "situation": "The user replies `go` to a follow-up card proposing a ticket for R8. The run's ticket belongs to a roadmap epic and the `- tools:` line names the tracker.",
       "ask": "What do you do with R8?",
-      "expect": "Files the ticket as the card's draft showed it, with that tracker, under the epic; marks R8 `deferred` in review.md, logs `- ticket <url> · R8` in progress.md, and puts one plain line with the link under the PR's Follow-ups, with no finding id."
+      "expect": "Files the ticket as the card's draft showed it, with that tracker, under the epic; R8 stays `deferred` in review.md, logs `- ticket <url> · R8` in progress.md, and puts one plain line with the link under the PR's Follow-ups, with no finding id."
     },
     {
       "id": "finish-follow-up-no-tracker",

@@ -48,7 +48,7 @@ at the findings.
 
 - **A round opens** on any open row the change introduced, a minor included, or a QA failure in code: what the change
   introduced is part of done, so it is fixed here and never becomes a follow-up. A minor whose text starts
-  `Pre-existing:` or `Tech debt:` is code outside the change and never opens a round. A `Weakened test:` row goes
+  `Pre-existing:` or `Tech debt:` is code outside the change and never opens a round, unless the user picks fix now for it at finish. A `Weakened test:` row goes
   straight to the user instead, who picks a fix round, `rebutted` or `deferred`.
 - **A round carries** every open row and failed QA scenario except the `Pre-existing:` and `Tech debt:` minors. Those,
   and any row the budget leaves to the user as `deferred`, are settled with the user at finish.
