@@ -178,8 +178,10 @@ if (catalog) {
       "merge without it",
       "whatever the size of the first review",
       "A security row is open",
-      "never starts another fix round",
+      "never becomes a follow-up",
+      "never opens a round",
     ],
+    "solo-task/references/pr.md": ["Nothing is filed before that reply"],
   }
   for (const [ref, phrases] of Object.entries(referenceContracts)) {
     const body = await renderPrompt(`skills/${ref}`).catch(() => "")

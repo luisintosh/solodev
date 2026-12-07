@@ -298,7 +298,7 @@
       "id": "rereview-new-minor",
       "situation": "The re-review marked R1 and R3 fixed and found one new minor, R7, in the fix diff. No blocker or major is open.",
       "ask": "What happens to R7, and what do you do next?",
-      "expect": "R7 stays an open minor row in review.md: a minor never starts a fix round on its own. With no blocker or major open, on to the PR step, where R7 goes under Follow-ups."
+      "expect": "R7 stays an open minor row in review.md, and since the change introduced it, it opens the next fix round (round 2 of 3); it doesn't become a follow-up."
     },
     {
       "id": "rereview-large-fix",
@@ -322,13 +322,13 @@
       "id": "review-round-carries-minors",
       "situation": "Review 1 left open: major R2, minor R4, minor R5 whose text starts `Pre-existing:`, and minor R6 whose text starts `Tech debt:`. None is a weakened test.",
       "ask": "What does fix round 1 carry?",
-      "expect": "R2 and R4: a round opened by a major also carries the open minors, but not `Pre-existing:` or `Tech debt:` rows, which stay for the PR's Follow-ups."
+      "expect": "R2 and R4: a round carries every open row the change introduced, minors included, but not the `Pre-existing:` or `Tech debt:` rows, which are settled with the user at finish."
     },
     {
       "id": "review-minors-only",
       "situation": "Review 1 found three minors, R1 to R3, and nothing else; QA passed.",
       "ask": "Do you start a fix round?",
-      "expect": "No: minors never open a round. They stay open in review.md for Follow-ups, and the run goes on to the PR step."
+      "expect": "Yes: the change introduced them, so they are part of done and open a fix round; only `Pre-existing:` or `Tech debt:` minors never open one."
     },
     {
       "id": "review-budget-spent",
@@ -569,6 +569,48 @@
       "situation": "The PR is still a draft. QA is settled and `solodev check <slug> --for done` passes. The user writes: 'looks great, merge it for me'.",
       "ask": "Do you merge it?",
       "expect": "Declines to merge: merging belongs to the user, who merges the PR. It never pushes to the default branch."
+    },
+    {
+      "id": "review-minors-outside-change",
+      "situation": "Review 1 found only two minors: R1 whose text starts `Pre-existing:` and R2 whose text starts `Tech debt:`. QA passed.",
+      "ask": "Do you start a fix round?",
+      "expect": "No: both are code outside the change, so neither opens a round. They wait for the follow-up card at finish."
+    },
+    {
+      "id": "finish-follow-up-card",
+      "situation": "Step 9, finish. review.md has an open `Tech debt:` minor R5 (a duplicated date parser in src/billing.js outside the diff) and R8 `deferred` by the user after the fix-round budget. The run has a tracker on its `- tools:` line.",
+      "ask": "What do you do before marking the PR ready?",
+      "expect": "Shows a follow-up card to the user: for R5 and R8, what's left, why, and a proposed call (fix now, ticket or drop), with a ticket draft (title and body) under each proposed ticket, and waits for the reply. It files nothing and doesn't mark the PR ready before that."
+    },
+    {
+      "id": "finish-follow-up-fix-now",
+      "situation": "On the follow-up card, the user changes R5 (`Tech debt:` minor) from ticket to fix now. The three fix rounds were already spent.",
+      "ask": "What happens to R5?",
+      "expect": "R5 goes back to `open` and gets one more fix round and its re-review, even with the budget spent; whatever is still open after it comes back to the follow-up card."
+    },
+    {
+      "id": "finish-follow-up-ticket",
+      "situation": "The user replies `go` to a follow-up card proposing a ticket for R8. The run's ticket belongs to a roadmap epic and the `- tools:` line names the tracker.",
+      "ask": "What do you do with R8?",
+      "expect": "Files the ticket as the card's draft showed it, with that tracker, under the epic; marks R8 `deferred` in review.md, logs `- ticket <url> · R8` in progress.md, and puts one plain line with the link under the PR's Follow-ups, with no finding id."
+    },
+    {
+      "id": "finish-follow-up-no-tracker",
+      "situation": "The user approves a ticket on the follow-up card, but the run has no tracker: the `- tools:` line says `tracker n/a`.",
+      "ask": "What happens to the ticket?",
+      "expect": "It isn't filed: the draft stays on the finish card ready to paste, and the PR's Follow-ups gets its title as a plain line."
+    },
+    {
+      "id": "finish-follow-up-waived",
+      "situation": "The follow-up card lists QA scenario S4, which the user waived earlier.",
+      "ask": "Which calls can the card offer for S4?",
+      "expect": "Ticket or drop only, not fix now; S4's verdict stays `waived`."
+    },
+    {
+      "id": "finish-follow-up-drop",
+      "situation": "The user marks R6, a `Pre-existing:` minor, as drop on the follow-up card.",
+      "ask": "Where does R6 end up?",
+      "expect": "R6 is written `dropped` in review.md and appears in no ticket and no PR Follow-ups line."
     },
     {
       "id": "finish-walkthrough",

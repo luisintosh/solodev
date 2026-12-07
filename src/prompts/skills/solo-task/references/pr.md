@@ -55,14 +55,28 @@ Spec approved 2026-10-14 · [agreed decisions](https://github.com/acme/app/issue
 1. Read the plan's `### Setup` and the `## Configuration` section of each README the diff touched. Anything beyond
    `None.` goes under `## Setup required`, placed just before `## Follow-ups`, naming where it came from. Nothing → no
    section.
-2. Replace `Filled at finish.` under `## Follow-ups` with each `deferred` finding and open `minor` (including
-   `Tech debt:` and `Pre-existing:` ones) and each `waived` QA scenario, one plain line each: what's left and why, with
-   no finding or scenario id, since the PR's readers never saw `review.md`. Write `None.` when there are none. This is
-   where the merger sees what's left. Link the QA comment from the `QA` rows of the scenarios table.
-3. Replace sections in place when editing the body; never add a second one. Mark the PR ready for review.
-4. The finish card: the walkthrough ([walkthrough.md](walkthrough.md)) first, saved in `progress.md`. Below it the PR
+2. **Follow-ups.** The candidates: each `deferred` row, each open `Pre-existing:` or `Tech debt:` minor, and each
+   `waived` QA scenario. Show them on one follow-up card, per item what's left, why it isn't done here, and a proposed
+   call: **fix now** when a reviewer of this PR would ask for it before merging, **ticket** for work worth doing later,
+   **drop** for what isn't. Under each ticket, its draft: a title and a body someone can pick up with only the ticket
+   (what's wrong, where as `file:symbol`, why it matters, a suggested fix, this PR's link), with no finding or scenario
+   id, since its readers never saw `review.md`. The card ends on the replies it takes: `go` takes it as shown, or the
+   user edits calls or drafts. Nothing is filed before that reply. No candidates → no card. A waived scenario takes
+   ticket or drop only, and its verdict stays `waived`.
+3. Act on the reply, then write each row's status into `review.md`:
+   - **fix now**: the rows go back to `open` for one more fix round and its re-review, as solo-review's swarm.md says,
+     even with the budget spent; what's still open after it comes back to this card.
+   - **ticket**: file each draft as the card showed it, with the tracker on the `- tools:` line, under the epic when the
+     run's ticket belongs to one; the row becomes `deferred`, and you log `- ticket <url> · <id>`. No tracker → the
+     draft stays on the finish card, ready to paste.
+   - **drop**: the row becomes `dropped`, and it goes in no ticket or PR line.
+4. Replace `Filled at finish.` under `## Follow-ups` with one plain line per ticket: what's left and its link, or its
+   title when it couldn't be filed. Write `None.` when there are none. This is where the merger sees what's left. Link
+   the QA comment from the `QA` rows of the scenarios table. Replace sections in place when editing the body; never
+   add a second one. Then run `solodev check <slug> --for done` and mark the PR ready for review.
+5. The finish card: the walkthrough ([walkthrough.md](walkthrough.md)) first, saved in `progress.md`. Below it the PR
    link, the QA comment link if any, scenarios passing, review rounds and attempts used, the setup lines, and the
-   follow-ups again, each as a ticket title and body ready to paste. You don't file them.
-5. Handoff, for a ticket that belongs to a roadmap epic: take the first feature in the epic's list that is still open
+   tickets filed, with links, plus any draft left to paste.
+6. Handoff, for a ticket that belongs to a roadmap epic: take the first feature in the epic's list that is still open
    and isn't this one. If the tickets it's blocked by are all closed, say it's ready; otherwise say this PR has to merge
    first. Print the line to run next: `/solo-task <ticket>`.
